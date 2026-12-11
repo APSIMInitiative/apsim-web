@@ -195,11 +195,26 @@ services:
       - ava
     environment:
       ASPNETCORE_ENVIRONMENT: Development
-      ConnectionStrings__RegistrationDb: Data Source=/app/data/Ava.db
+      ConnectionStrings__AcceptanceTestsDb: Data Source=/app/data/Ava.db
+      WebApi__BaseUrl: http://ava-api/
+      Ava_Jwt__Issuer: ${Ava_Jwt__Issuer}
+      Ava_Jwt__Audience: ${Ava_Jwt__Audience}
+      Ava_Jwt__SigningKey: ${Ava_Jwt__SigningKey}
+      Ava_Jwt__TokenExpiryMinutes: ${Ava_Jwt__TokenExpiryMinutes}
+      AZURE_BATCH_KEY: ${AZURE_BATCH_KEY}
+      AZURE_STORAGE_KEY1: ${AZURE_STORAGE_KEY1}
+      SOYBEAN_PASSWORD: ${SOYBEAN_PASSWORD}
+      CORNSOY_PASSWORD: ${CORNSOY_PASSWORD}
+      SWIM_PASSWORD: ${SWIM_PASSWORD}
+      MAIZE_PASSWORD: ${MAIZE_PASSWORD}
+      RICE_PASSWORD: ${RICE_PASSWORD}
+      THINZAR_RYEGRASS_PASSWORD: ${THINZAR_RYEGRASS_PASSWORD}
+      UOM_WINTER_SPRING_PASSWORD: ${UOM_WINTER_SPRING_PASSWORD}
     ports:
       - "8090:80"
     volumes:
       - ${AVA_SYSTEM_DB_PATH}:/app/data
+
     restart: unless-stopped
     networks:
       - apsim
