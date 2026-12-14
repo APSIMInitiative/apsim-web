@@ -20,6 +20,8 @@ services:
       - APACHE_LOG_DIR=/usr/local/apache2/logs
     networks:
       - apsim
+    volumes:
+      - /data/httpd/logs/:/usr/local/apache2/logs
 
   apsim-builds:
     image: apsiminitiative/apsim-builds:latest
